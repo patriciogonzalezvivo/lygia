@@ -2,11 +2,14 @@
 
 Metal support is currently highly experimental and very work in progress.
 
-Every `*.msl` file is compiled by CI, both on its own and all together in a single translation unit. Run the same check locally on macOS with:
+Every `*.msl` file is compiled by CI (for macOS and iOS), both on its own and all together in a single translation unit, and a small compute kernel checks runtime outputs for a set of core functions against expected GLSL reference values. Run the same checks locally on macOS with:
 
 ```sh
-test/msl/compile.sh               # every *.msl file
-test/msl/compile.sh sdf/*.msl     # just some
+pnpm test:msl                              # all checks below
+test/msl/compile.sh                        # every *.msl file (macOS SDK)
+METAL_SDK=iphoneos test/msl/compile.sh     # every *.msl file (iOS SDK)
+test/msl/compile.sh sdf/*.msl              # just some
+test/msl/runtime.sh                        # GPU runtime checks
 ```
 
 LYGIA files don't include the Metal standard library themselves, so include it before any of them:
@@ -63,6 +66,7 @@ using namespace metal;
 
 ## Things to look out for
 
+- **Multiple `.metal` files in one target (non-`inline` limitation):** Most of LYGIA's Metal functions are currently plain (non-`inline`) definitions. When two `.metal` files in the same target include the same `.msl` header and link into a single metallib (for example, an Xcode target's `default.metallib` used by SwiftUI `ShaderLibrary` or RealityKit `CustomMaterial`), linking fails with duplicate symbols. This is tracked in [#322](https://github.com/patriciogonzalezvivo/lygia/issues/322). As a workaround, wrap LYGIA `#include`s in an anonymous `namespace { ... }` in each `.metal` file (note that types defined inside an anonymous namespace are local to that translation unit), or compile each shader into its own library.
 - Metal does not have the same basic math functions signatures as GLSL. We are adding all the polyfill functions in the `math/` folder.
 - Texture precision and filtering.
   - Added `SAMPLER_TYPE` which specifies the texture precisions. Defaults to `texture2d<float>`
@@ -70,6 +74,7 @@ using namespace metal;
   - Added `SAMPLER` which specifies the Metal sampler object. Defaults to `sampler( min_filter::linear, mag_filter::linear )`
 
 - Metal already has a native `atan2(y, x)`, equivalent to GLSL's `atan(y, x)`. LYGIA's GLSL `atan2` (with a 0 to TAU range) can't be redefined without making every call ambiguous, so `math/atan2.msl` only documents it.
+- **OpenGL clip-space Z convention:** `space/perspective.msl` and `space/orthographic.msl` preserve GLSL/OpenGL's `[-1, 1]` clip-space Z range rather than Metal's `[0, 1]` NDC depth range. Remap depth or use a `[0, 1]` projection matrix if passing them directly into a Metal render pipeline.
 - Metal has no global uniforms, textures or `gl_FragCoord`, and library functions can't see the entry point's arguments. So:
   - functions that default to `gl_FragCoord` in GLSL (e.g. dithering) only have overloads taking the coordinate explicitly. Pass the `[[position]]` coords from your main shader.
   - functions that default to a uniform in GLSL (e.g. `u_projectionMatrix`) take it as an explicit argument. The overload without it only exists when you `#define` the option (e.g. `CAMERA_PROJECTION_MATRIX`) to something in scope. See `space/view2screenPosition.msl`.
