@@ -36,11 +36,12 @@ DILATION_TYPE dilation(SAMPLER_TYPE tex, vec2 st, vec2 pixel, int radius) {
     DILATION_TYPE acc = DILATION_TYPE(0.0);
     float w = 0.0;
 
-    #ifdef PLATFORM_WEBGL
+    #if defined(PLATFORM_WEBGL) || (defined(GL_ES) && __VERSION__ < 300)
+    // GLSL ES 1.00 only allows constant loop bounds
     for(int i = -DILATION_MAX_RADIUS; i <= DILATION_MAX_RADIUS; ++i) {
-        if (i >= radius) break;
+        if (i < -radius || i > radius) continue;
         for(int j = -DILATION_MAX_RADIUS; j <= DILATION_MAX_RADIUS; ++j) {
-            if (j >= radius) break;
+            if (j < -radius || j > radius) continue;
     #else
     for(int i = -radius; i <= radius; ++i) {
         for(int j = -radius; j <= radius; ++j) {

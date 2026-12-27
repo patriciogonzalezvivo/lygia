@@ -37,6 +37,10 @@ license:
 #define PARALLAXMAPPING_NUMSEARCHES 10.0
 #endif
 
+#ifndef PARALLAXMAPPING_MAXLAYERS
+#define PARALLAXMAPPING_MAXLAYERS 16 // loops need a constant bound in GLSL ES 1.00 (numLayers <= 15)
+#endif
+
 #ifndef FNC_PARALLAXMAPPING
 #define FNC_PARALLAXMAPPING
 
@@ -83,7 +87,8 @@ vec2 parallaxMapping_steep(in SAMPLER_TYPE tex, in vec3 V, in vec2 T, out float 
     float heightFromTexture = PARALLAXMAPPING_SAMPLER_FNC(tex, currentTextureCoords);
 
     // while point is above surface
-    while(heightFromTexture > currentLayerHeight) {
+    for (int i = 0; i < PARALLAXMAPPING_MAXLAYERS; i++) {
+        if (heightFromTexture <= currentLayerHeight) break;
         // to the next layer
         currentLayerHeight += layerHeight;
         // shift texture coordinates along vector V
@@ -117,7 +122,8 @@ vec2 parallaxMapping_relief(in SAMPLER_TYPE tex, in vec3 V, in vec2 T, out float
     float heightFromTexture = PARALLAXMAPPING_SAMPLER_FNC(tex, currentTextureCoords);
 
     // while point is above surface
-    while (heightFromTexture > currentLayerHeight) {
+    for (int i = 0; i < PARALLAXMAPPING_MAXLAYERS; i++) {
+        if (heightFromTexture <= currentLayerHeight) break;
         // go to the next layer
         currentLayerHeight += layerHeight; 
         // shift texture coordinates along V
@@ -188,7 +194,8 @@ vec2 parallaxMapping_occlusion(in SAMPLER_TYPE tex, in vec3 V, in vec2 T, out fl
     float heightFromTexture = PARALLAXMAPPING_SAMPLER_FNC(tex, currentTextureCoords);
 
     // while point is above the surface
-    while(heightFromTexture > curLayerHeight) {
+    for (int i = 0; i < PARALLAXMAPPING_MAXLAYERS; i++) {
+        if (heightFromTexture <= curLayerHeight) break;
         // to the next layer
         curLayerHeight += layerHeight; 
         // shift of texture coordinates

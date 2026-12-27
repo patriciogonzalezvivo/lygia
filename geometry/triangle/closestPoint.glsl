@@ -21,23 +21,23 @@ vec3 closestPoint(Triangle _tri, vec3 _triNormal, vec3 _pos) {
 
     vec3 bcoords = barycentric(ab, ac, ap);
 
-    if (bcoords.x < 0.0f) {
+    if (bcoords.x < 0.0) {
         vec3 bc = _tri.c - _tri.b;
         float n = length( bc );
-        float t = max(0.0f, min( dot(bc, p - _tri.b)/n, n));
+        float t = max(0.0, min( dot(bc, p - _tri.b)/n, n));
         return _tri.b + t / n * bc;
     }
 
-    if (bcoords.y < 0.0f) {
+    if (bcoords.y < 0.0) {
         vec3 ca = _tri.a - _tri.c;
         float n = length( ca );
-        float t = max(0.0f, min( dot(ca, p - _tri.c)/n, n));
+        float t = max(0.0, min( dot(ca, p - _tri.c)/n, n));
         return _tri.c + t / n * ca;
     }
 
-    if (bcoords.z < 0.0f) {
+    if (bcoords.z < 0.0) {
         float n = length( ab );
-        float t = max(0.0f, min( dot(ab, p - _tri.a)/n, n));
+        float t = max(0.0, min( dot(ab, p - _tri.a)/n, n));
         return _tri.a + t / n * ab;
     }
 
@@ -55,23 +55,23 @@ vec3 closestPoint(Triangle _tri, vec3 _pos) {
 
     vec3 bcoords = barycentric(ab, ac, ap);
 
-    if (bcoords.x < 0.0f) {
+    if (bcoords.x < 0.0) {
         vec3 bc = _tri.c - _tri.b;
         float n = length( bc );
-        float t = max(0.0f, min( dot(bc, p - _tri.b)/n, n));
+        float t = max(0.0, min( dot(bc, p - _tri.b)/n, n));
         return _tri.b + t / n * bc;
     }
 
-    if (bcoords.y < 0.0f) {
+    if (bcoords.y < 0.0) {
         vec3 ca = _tri.a - _tri.c;
         float n = length( ca );
-        float t = max(0.0f, min( dot(ca, p - _tri.c)/n, n));
+        float t = max(0.0, min( dot(ca, p - _tri.c)/n, n));
         return _tri.c + t / n * ca;
     }
 
-    if (bcoords.z < 0.0f) {
+    if (bcoords.z < 0.0) {
         float n = length( ab );
-        float t = max(0.0f, min( dot(ab, p - _tri.a)/n, n));
+        float t = max(0.0, min( dot(ab, p - _tri.a)/n, n));
         return _tri.a + t / n * ab;
     }
 
