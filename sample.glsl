@@ -1,4 +1,9 @@
 
+// sampleViewPosition() needs a projection matrix: skip it unless CAMERA_PROJECTION_MATRIX is defined
+#ifndef CAMERA_PROJECTION_MATRIX
+#define SCREEN2VIEWPOSITION_SKIP
+#endif
+
 #include "sample/2DCube.glsl"
 #include "sample/derivative.glsl"
 #include "sample/heatmap.glsl"
@@ -30,3 +35,5 @@
 #include "sample/smooth.glsl"
 #include "sample/zero.glsl"
 #include "sample/normalFromHeightMap.glsl"
+
+#undef SCREEN2VIEWPOSITION_SKIP

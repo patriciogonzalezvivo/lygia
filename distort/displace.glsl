@@ -1,5 +1,7 @@
 
 #include "../sampler.glsl"
+#include "../math/const.glsl"
+#include "../math/saturate.glsl"
 
 /*
 contributors: Patricio Gonzalez Vivo

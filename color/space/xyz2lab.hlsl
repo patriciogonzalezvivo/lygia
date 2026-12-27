@@ -10,7 +10,7 @@ license:
 #ifndef FNC_XYZ2LAB
 #define FNC_XYZ2LAB
 float3 xyz2lab(in float3 c) {
-    float3 n = c / float3(95.047, 100.0, 108.883);
+    float3 n = c / float3(0.95047, 1.0, 1.08883);
     float3 c0 = pow(n, float3(1.0 / 3.0));
     float3 c1 = (7.787 * n) + (16.0 / 116.0);
     float3 v = lerp(c0, c1, step(n, float3(0.008856)));

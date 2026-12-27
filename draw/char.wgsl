@@ -5,7 +5,7 @@ contributors: ['Tim Gfrerer', 'Patricio Gonzalez Vivo']
 description: |
     Draws a character from a bitmap font. 
     Based on Tim's article about Texture-less Text Rendering https://poniesandlight.co.uk/reflect/debug_print_text/
-use: <vec2> char(<vec2> uv, <int> char_code)
+use: <vec2> drawChar(<vec2> uv, <int> char_code)
 */
 
 // #define CHAR_SIZE vec2(.02)
@@ -213,7 +213,7 @@ fn charLUT(index: i32) -> vec4i {
     return d[ clamp(index, 0, CHAR_TOTAL) ];
 }
 
-fn char(uv: vec2f, char_code: i32) -> f32 {
+fn drawChar(uv: vec2f, char_code: i32) -> f32 {
     let char_coord = vec2i(7, 15) - vec2i(floor(uv * vec2f(8.0, 16.0)));
     
     // Pick the correct character bitmap, and then

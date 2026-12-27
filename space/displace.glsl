@@ -3,7 +3,7 @@
 
 /*
 contributors: Patricio Gonzalez Vivo
-description: Displace UV space into a XYZ space using an heightmap
+description: Displace UV space into a XYZ space using an heightmap. The heightmap covers the XY plane centered at the origin (-0.5 to 0.5) and the returned hit has its xy in UV coordinates (0 to 1)
 use: <vec3> displace(<SAMPLER_TYPE> tex, <vec3> ro, <vec3|vec2> rd)
 options:
     - SAMPLER_FNC(TEX, UV): optional depending the target version of GLSL (texture2D(...) or texture(...))
@@ -31,8 +31,8 @@ license:
 #define DISPLACE_MAX_ITERATIONS 120
 #endif
 
-#ifndef FNC_DISPLACE
-#define FNC_DISPLACE
+#ifndef FNC_SPACE_DISPLACE
+#define FNC_SPACE_DISPLACE
 vec3 displace(SAMPLER_TYPE tex, vec3 ro, vec3 rd) {
 
     // the z length of the target vector
@@ -55,7 +55,7 @@ vec3 displace(SAMPLER_TYPE tex, vec3 ro, vec3 rd) {
         prev = curr;
         curr = prev + rd * DISPLACE_PRECISION;
 
-        hmap = DISPLACE_SAMPLER_FNC(tex, curr.xy - 0.5 );
+        hmap = DISPLACE_SAMPLER_FNC(tex, curr.xy + 0.5 );
         // distance to the displaced surface
         float df = curr.z - hmap * DISPLACE_DEPTH;
         

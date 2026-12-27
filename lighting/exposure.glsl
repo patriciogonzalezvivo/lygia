@@ -5,8 +5,8 @@ use: float exposure(float aperture, float shutterSpeed, float sensitivity)
 license: MIT License (MIT) Copyright (c) 2024 Shadi EL Hajj
 */
 
-#ifndef FNC_EXPOSURE
-#define FNC_EXPOSURE
+#ifndef FNC_LIGHTING_EXPOSURE
+#define FNC_LIGHTING_EXPOSURE
 
 float exposure(float aperture, float shutterSpeed, float sensitivity) {
     float ev100 = log2((aperture * aperture) / shutterSpeed * 100.0 / sensitivity);

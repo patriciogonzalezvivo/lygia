@@ -10,7 +10,7 @@ license:
 #ifndef FNC_XYZ2LAB
 #define FNC_XYZ2LAB
 vec3 xyz2lab(const in vec3 c) {
-    vec3 n = c / vec3(95.047, 100.0, 108.883);
+    vec3 n = c / vec3(0.95047, 1.0, 1.08883);
     vec3 c0 = pow(n, vec3(1.0 / 3.0));
     vec3 c1 = (7.787 * n) + (16.0 / 116.0);
     vec3 v = mix(c0, c1, step(n, vec3(0.008856)));

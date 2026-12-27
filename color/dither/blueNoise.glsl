@@ -55,7 +55,7 @@ float remap_pdf_tri_unity(float v) {
     return 0.5 + 0.5 * sign(v) * (1.0 - sqrt(1.0 - abs(v)));
 }
 
-const vec2 blueNoiseTexturePixel = 1.0/BLUENOISE_TEXTURE_RESOLUTION;
+#define blueNoiseTexturePixel (1.0/BLUENOISE_TEXTURE_RESOLUTION)
 
 float ditherBlueNoise(SAMPLER_TYPE tex, const in float value, vec2 st, int pres) {
     float d = float(pres);
@@ -75,10 +75,10 @@ vec3 ditherBlueNoise(SAMPLER_TYPE tex, vec3 color, vec2 st, int pres) {
     #endif
         
     #ifdef DITHER_BLUENOISE_CHROMATIC
-    vec3 bn = SAMPLER_FNC(tex, st * blueNoiseTexturePixel).color;
-    vec3 bn_tri = vec3( remap_noise_tri_erp(bn.x), 
-                        remap_noise_tri_erp(bn.y), 
-                        remap_noise_tri_erp(bn.z) );
+    vec3 bn = SAMPLER_FNC(tex, st * blueNoiseTexturePixel).rgb;
+    vec3 bn_tri = vec3( remap_pdf_tri_unity(bn.x), 
+                        remap_pdf_tri_unity(bn.y), 
+                        remap_pdf_tri_unity(bn.z) );
     color += (bn_tri*2.0-1.5)/d;
     #else
     float bn = SAMPLER_FNC(tex, st * blueNoiseTexturePixel).r;

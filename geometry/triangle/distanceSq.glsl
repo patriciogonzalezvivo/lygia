@@ -1,5 +1,6 @@
 #include "triangle.glsl"
 #include "../../math/saturate.glsl"
+#include "../../math/lengthSq.glsl"
 
 /*
 contributors: Inigo Quiles
@@ -16,7 +17,7 @@ float distanceSq(Triangle _tri, vec3 _pos) {
     vec3 v32 = _tri.c - _tri.b; vec3 p2 = _pos - _tri.b;
     vec3 v13 = _tri.a - _tri.c; vec3 p3 = _pos - _tri.c;
     vec3 nor = cross( v21, v13 );
-    return sqrt(    
+    return (    
                     // inside/outside test    
                     (sign( dot(cross(v21,nor),p1)) + 
                      sign( dot(cross(v32,nor),p2)) + 

@@ -21,7 +21,7 @@ license:
 #define INVERSE_CAMERA_PROJECTION_MATRIX inverse(CAMERA_PROJECTION_MATRIX)
 #endif
 
-#ifndef FNC_SCREEN2VIEWPOSITION
+#if !defined(FNC_SCREEN2VIEWPOSITION) && !defined(SCREEN2VIEWPOSITION_SKIP)
 #define FNC_SCREEN2VIEWPOSITION
 
 vec4 screen2viewPosition( const in vec2 screenPosition, const in float depth, const in float viewZ ) {

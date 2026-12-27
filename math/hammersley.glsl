@@ -3,13 +3,14 @@
 /*
 contributors: Holger Dammertz
 description: Return a Hammersley point
-use: hammersley(uint index)
+use: hammersley(uint index, int numSamples) // int index when __VERSION__ < 130
 license: CC BY 3.0 Copyright (c) 2012 Holger Dammertz
 */
 
-#if !defined(FNC_HAMMERSLEY) &&  __VERSION__ >= 130
+#ifndef FNC_HAMMERSLEY
 #define FNC_HAMMERSLEY
 
+#if __VERSION__ >= 130
 vec2 hammersley(uint index, int numSamples) {
     const float tof = 0.5 / float(0x80000000U);
     uint bits = index;
@@ -20,6 +21,21 @@ vec2 hammersley(uint index, int numSamples) {
     bits = ((bits & 0x00FF00FFu) << 8u) | ((bits & 0xFF00FF00u) >> 8u);
     return vec2(float(index) / float(numSamples), float(bits) * tof);
 }
+#else
+// Van der Corput radical inverse in base 2 without bitwise ops (GLSL < 130)
+vec2 hammersley(int index, int numSamples) {
+    float f = 0.5;
+    float r = 0.0;
+    float n = float(index);
+    for (int i = 0; i < 24; i++) {
+        float h = floor(n * 0.5);
+        r += (n - 2.0 * h) * f;
+        n = h;
+        f *= 0.5;
+    }
+    return vec2(float(index) / float(numSamples), r);
+}
+#endif
 
 vec3 hemisphereCosSample(vec2 u) {
     float phi = 2.0 * PI * u.x;

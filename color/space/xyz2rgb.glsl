@@ -27,6 +27,6 @@ const mat3 XYZ2RGB = mat3(
 
 #ifndef FNC_XYZ2RGB
 #define FNC_XYZ2RGB
-vec3 xyz2rgb(const in vec3 xyz) { return XYZ2RGB * (xyz * 0.01); }
+vec3 xyz2rgb(const in vec3 xyz) { return XYZ2RGB * xyz; }
 vec4 xyz2rgb(const in vec4 xyz) { return vec4(xyz2rgb(xyz.rgb), xyz.a); }
 #endif

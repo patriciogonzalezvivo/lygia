@@ -21,7 +21,7 @@ license: MIT License Copyright (c) 2023 Ronald van Wijnen
 #define MIXSPECTRAL_SIZE 38
 #define MIXSPECTRAL_EPSILON 0.0001
 
-const mat3 XYZ2RGB = mat3(
+const mat3 MIXSPECTRAL_XYZ2RGB = mat3(
      3.2409699419045200,-0.9692436362808790, 0.0556300796969936,
     -1.5373831775700900, 1.8759675015077200,-0.2039769588889760,
     -0.4986107602930030, 0.0415550574071756, 1.0569715142428700
@@ -167,7 +167,7 @@ vec3 mixSpectral2(vec3 A, float t1, vec3 B, float t2) {
         R[i] = KM(ksMix / totalConcentration);
     }
 
-    vec3 rgb = XYZ2RGB * mixSpectral_reflectance_to_xyz(R);
+    vec3 rgb = MIXSPECTRAL_XYZ2RGB * mixSpectral_reflectance_to_xyz(R);
 
     #ifdef MIXSPECTRAL_SRGB
     return rgb2srgb(rgb);
@@ -227,7 +227,7 @@ vec3 mixSpectral3(vec3 A, float t1, vec3 B, float t2, vec3 C, float t3) {
         R[i] = KM(ksMix / totalConcentration);
     }
 
-    vec3 rgb = XYZ2RGB * mixSpectral_reflectance_to_xyz(R);
+    vec3 rgb = MIXSPECTRAL_XYZ2RGB * mixSpectral_reflectance_to_xyz(R);
 
     #ifdef MIXSPECTRAL_SRGB
     return rgb2srgb(rgb);
@@ -291,7 +291,7 @@ vec3 mixSpectral4(vec3 A, float t1, vec3 B, float t2, vec3 C, float t3, vec3 D, 
         R[i] = KM(ksMix / totalConcentration);
     }
 
-    vec3 rgb = XYZ2RGB * mixSpectral_reflectance_to_xyz(R);
+    vec3 rgb = MIXSPECTRAL_XYZ2RGB * mixSpectral_reflectance_to_xyz(R);
 
     #ifdef MIXSPECTRAL_SRGB
     return rgb2srgb(rgb);
