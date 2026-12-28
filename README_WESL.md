@@ -33,7 +33,7 @@ See [WESL Conditions](https://wesl-lang.dev/spec/ConditionalTranslation) for det
 
 ### WESL Resources
 WESL is documented at [wesl-lang.dev](https://wesl-lang.dev).
-Community support for WESL is available on [GitHub](https://github.com/wgsl-tooling-wg) and on [Discord](https://discord.gg/5UhkaSu4dt).
+Community support for WESL is available on [GitHub](https://github.com/webgpu-tools) and on [Discord](https://discord.gg/5UhkaSu4dt).
 
 ### Future Plans
 - Function overloads or generics to reduce duplication across type variants
