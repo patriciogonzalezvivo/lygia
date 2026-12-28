@@ -1,3 +1,4 @@
+#include "../../math/saturate.glsl"
 #include "../envMap.glsl"
 
 /*
@@ -67,7 +68,7 @@ examples:
 #endif
 
 #ifndef RAYMARCH_MAP_FNC
-#define RAYMARCH_MAP_FNC(POS) raymarchMap(POS)
+#define RAYMARCH_MAP_FNC raymarchMap
 #endif
 
 #ifndef RAYMARCH_MAP_TYPE
@@ -81,6 +82,12 @@ examples:
 #ifndef RAYMARCH_GLASS_MAP_MATERIAL
 #define RAYMARCH_GLASS_MAP_MATERIAL rgb
 #endif
+
+#ifndef RAYMARCH_MAX_DIST
+#define RAYMARCH_MAX_DIST 20.0
+#endif
+
+#include "normal.glsl"
 
 #ifndef FNC_RAYMARCH_GLASS
 #define FNC_RAYMARCH_GLASS

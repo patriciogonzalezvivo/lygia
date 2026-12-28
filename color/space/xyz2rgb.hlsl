@@ -27,6 +27,6 @@ static const float3x3 XYZ2RGB = float3x3(
 
 #ifndef FNC_XYZ2RGB
 #define FNC_XYZ2RGB
-float3 xyz2rgb(float3 xyz) { return mul(XYZ2RGB, xyz * 0.01); }
+float3 xyz2rgb(float3 xyz) { return mul(XYZ2RGB, xyz); }
 float4 xyz2rgb(float4 xyz) { return float4(xyz2rgb(xyz.rgb), xyz.a); }
 #endif

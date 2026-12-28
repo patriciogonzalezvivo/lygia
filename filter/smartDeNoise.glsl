@@ -24,6 +24,10 @@ license: |
 #define SMARTDENOISE_TYPE vec4
 #endif
 
+#ifndef SMARTDENOISE_MAX_RADIUS
+#define SMARTDENOISE_MAX_RADIUS 16
+#endif
+
 #ifndef SMARTDENOISE_SAMPLER_FNC
 #define SMARTDENOISE_SAMPLER_FNC(TEX, UV) SAMPLER_FNC(TEX, UV)
 #endif
@@ -45,10 +49,22 @@ SMARTDENOISE_TYPE smartDeNoise(SAMPLER_TYPE tex, vec2 uv, vec2 pixel, float sigm
     
     float zBuff = 0.0;
     SMARTDENOISE_TYPE aBuff = SMARTDENOISE_TYPE(0.0);
+    #if defined(PLATFORM_WEBGL) || (defined(GL_ES) && __VERSION__ < 300)
+    // GLSL ES 1.00 only allows constant loop bounds
+    for(int xi = -SMARTDENOISE_MAX_RADIUS; xi <= SMARTDENOISE_MAX_RADIUS; xi++) {
+        float x = float(xi);
+        if (abs(x) > radius) continue;
+        // circular kernel
+        float pt = sqrt(radQ-x*x);
+        for(int yi = -SMARTDENOISE_MAX_RADIUS; yi <= SMARTDENOISE_MAX_RADIUS; yi++) {
+            float y = float(yi);
+            if (abs(y) > pt) continue;
+    #else
     for(float x=-radius; x <= radius; x++) {
         // circular kernel
         float pt = sqrt(radQ-x*x);
         for(float y=-pt; y <= pt; y++) {
+    #endif
             vec2 d = vec2(x,y);
 
             // gaussian factor

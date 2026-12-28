@@ -13,10 +13,10 @@ options:
     - SAMPLEDOF_DEPTH_SAMPLE_FNC(TEX, UV):
     - SAMPLEDOF_COLOR_SAMPLE_FNC(TEX, UV):
     - SAMPLEDOF_DEBUG
-    - RESOLUTION
+    - RESOLUTION: viewport resolution (vec2). The functions are only declared when it's defined
 */
 
-#ifndef FNC_SAMPLEDOF
+#if defined(RESOLUTION) && !defined(FNC_SAMPLEDOF)
 #define FNC_SAMPLEDOF
 
 #ifndef SAMPLEDOF_BLUR_SIZE

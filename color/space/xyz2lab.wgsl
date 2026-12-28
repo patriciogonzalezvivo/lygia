@@ -7,7 +7,7 @@ license:
 */
 
 fn xyz2lab(c: vec3f) -> vec3f {
-    let n = c / vec3f(95.047, 100.0, 108.883);
+    let n = c / vec3f(0.95047, 1.0, 1.08883);
     let c0 = pow(n, vec3f(1.0 / 3.0));
     let c1 = (7.787 * n) + (16.0 / 116.0);
     let v = mix(c0, c1, step(n, vec3f(0.008856)));

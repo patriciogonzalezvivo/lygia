@@ -82,14 +82,14 @@ JOINTBILATERAL_TYPE jointBilateral(SAMPLER_TYPE tex, SAMPLER_TYPE guide, vec2 uv
             float x = -.5 * (kernelSizef - 1.) + float(i);
 
             vec2 xy = uv + vec2(x, y) * pixel;
-            JOINTBILATERAL_TYPE sample = JOINTBILATERAL_SAMPLE_FNC(tex, xy);
+            JOINTBILATERAL_TYPE sampleVal = JOINTBILATERAL_SAMPLE_FNC(tex, xy);
             JOINTBILATERAL_TYPEGUIDE sampleGuide = JOINTBILATERAL_SAMPLEGUIDE_FNC(guide, xy);
 
             float w = 1.0;
             // w *= (k / kernelSizef) * exp(-(x * x + y * y) / (2. * kernelSize2));
             w = (k / kernelSizef) * gaussian(vec2(x, y), kernelSizef);
             w *= gaussian(centerGuide - sampleGuide, JOINTBILATERAL_INTENSITY_SIGMA);
-            sum += sample * w;
+            sum += sampleVal * w;
             weight += w;
         }
     }

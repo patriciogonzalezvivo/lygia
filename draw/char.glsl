@@ -5,7 +5,7 @@ contributors: ['Tim Gfrerer', 'Patricio Gonzalez Vivo']
 description: |
     Draws a character from a bitmap font. 
     Based on Tim's article about Texture-less Text Rendering https://poniesandlight.co.uk/reflect/debug_print_text/
-use: <vec2> char(<vec2> uv, <int> char_code)
+use: <float> drawChar(<vec2> uv, <int> char_code)
 */
 
 #ifndef CHAR_SIZE
@@ -218,11 +218,11 @@ ivec4 charLUT( const int index ) {
         if (i == index) return d[i];
     return ivec4(0x0, 0x0, 0x0, 0x0);
     #else
-    return d[ clamp(index, 0, CHAR_TOTAL) ];
+    return d[ index < 0 ? 0 : (index > CHAR_TOTAL ? CHAR_TOTAL : index) ];
     #endif
 }
 
-float char(vec2 uv, int char_code) {
+float drawChar(vec2 uv, int char_code) {
     ivec2 char_coord = ivec2(7, 15) - ivec2(floor(uv * vec2(8.0, 16.0)));
     
     // Pick the correct character bitmap, and then

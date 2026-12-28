@@ -74,6 +74,21 @@ uniform vec3 u_ssaoNoise[SSAO_NOISE_NUM];
 #define SSAO_NORMAL_SAMPLE_FNC(TEX, UV) SAMPLER_FNC(TEX, UV).xyz
 #endif
 
+#if defined(SSAO_NOISE_ARRAY) && !defined(SSAO_NOISE_AT)
+#if defined(GL_ES) && __VERSION__ < 300
+// GLSL ES 1.00 only allows constant indices on uniform arrays
+vec3 ssaoNoiseAt(const int index) {
+    vec3 n = SSAO_NOISE_ARRAY[0];
+    for (int i = 1; i < SSAO_NOISE_NUM; i++)
+        if (i == index) n = SSAO_NOISE_ARRAY[i];
+    return n;
+}
+#define SSAO_NOISE_AT(INDEX) ssaoNoiseAt(INDEX)
+#else
+#define SSAO_NOISE_AT(INDEX) SSAO_NOISE_ARRAY[INDEX]
+#endif
+#endif
+
 #ifndef FNC_SSAO
 #define FNC_SSAO
 
@@ -85,7 +100,7 @@ float ssao(SAMPLER_TYPE texDepth, vec2 st, vec2 pixel, float radius) {
     float noiseS    = sqrt(float(SSAO_NOISE_NUM));
     int  noiseX     = int( mod(gl_FragCoord.x - 0.5, noiseS) );
     int  noiseY     = int( mod(gl_FragCoord.y - 0.5, noiseS) );
-    vec2 noise      = SSAO_NOISE_ARRAY[noiseX + noiseY * int(noiseS)].xy;
+    vec2 noise      = SSAO_NOISE_AT(noiseX + noiseY * int(noiseS)).xy;
     #else
     vec2 noise = SSAO_NOISE2_FNC( st ); 
     #endif
@@ -148,7 +163,7 @@ float ssao(SAMPLER_TYPE texPosition, SAMPLER_TYPE texNormal, vec2 st, float radi
     float noiseS    = sqrt(float(SSAO_NOISE_NUM));
     int   noiseX    = int( mod(gl_FragCoord.x - 0.5, noiseS) );
     int   noiseY    = int( mod(gl_FragCoord.y - 0.5, noiseS) );
-    vec3  noise     = SSAO_NOISE_ARRAY[noiseX + noiseY * int(noiseS)];
+    vec3  noise     = SSAO_NOISE_AT(noiseX + noiseY * int(noiseS));
     #else
     vec3  noise     = SSAO_NOISE3_FNC( position.xyz ); 
     #endif

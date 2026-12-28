@@ -39,8 +39,8 @@ vec3 gerstnerWave (in vec2 _uv, in vec2 _dir, in float _steepness, in float _wav
 }
 
 vec3 gerstnerWave (in vec2 _uv, in vec2 _dir, in float _steepness, in float _wavelength, in float _time, inout vec3 _normal) {
-    vec3 _tangent = vec3(0.0);
-    vec3 _binormal = vec3(0.0);
+    vec3 _tangent = vec3(1.0, 0.0, 0.0);
+    vec3 _binormal = vec3(0.0, 0.0, 1.0);
     vec3 pos = gerstnerWave (_uv, _dir, _steepness, _wavelength, _time, _tangent, _binormal);
     _normal = normalize(cross(_binormal, _tangent));
     return pos;

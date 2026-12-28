@@ -19,7 +19,7 @@ license:
     - Copyright (c) 2021 Patricio Gonzalez Vivo under Patron License - https://lygia.xyz/license
 */
 
-#ifndef FNC_SAMPLEVIEWPOSITION
+#if !defined(FNC_SAMPLEVIEWPOSITION) && !defined(SCREEN2VIEWPOSITION_SKIP)
 #define FNC_SAMPLEVIEWPOSITION
 vec4 sampleViewPosition(const in float depth, const in vec2 st, const in float near, const in float far) {
     float viewZ = depth2viewZ(depth, near, far);

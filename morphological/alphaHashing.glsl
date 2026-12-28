@@ -1,4 +1,4 @@
-#include "lygia/generative/random.glsl"
+#include "../generative/random.glsl"
 
 /*
 contributors: [Morgan McGuire, Chris Wyman]
@@ -13,6 +13,7 @@ use:
 options:
     - ALPHAHASHING_FNC: haching/random function
     - ALPHAHASHING_OFFSET: time offset for hashing
+    - ALPHAHASHING_MAXDERIV: screen-space derivative to assume where derivatives are not available (GLSL ES 1.00). Defaults to 0.01
 */
 
 #ifndef ALPHAHASHING_FNC
@@ -20,11 +21,19 @@ options:
 #endif
 
 
+#ifndef ALPHAHASHING_MAXDERIV
+#define ALPHAHASHING_MAXDERIV 0.01
+#endif
+
 #ifndef FNC_ALPHAHASHING
 #define FNC_ALPHAHASHING
 
 float alphaHashing(vec3 p, float s) {
+    #if !defined(GL_ES) || __VERSION__ >= 300 || defined(GL_OES_standard_derivatives)
     float maxDeriv = max(length(dFdx(p.xy)), length(dFdy(p.xy)));
+    #else
+    float maxDeriv = ALPHAHASHING_MAXDERIV;
+    #endif
     float pixScale = 1.0 / (s*maxDeriv);
     vec2 pixScales = vec2(  exp2(floor(log2(pixScale))),
                             exp2(ceil(log2(pixScale))));

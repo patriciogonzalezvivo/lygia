@@ -24,7 +24,7 @@ vec3 barycentric(vec3 _a, vec3 _b, vec3 _c ) {
     float denom = daa * dbb - dab * dab;
     float y = (dbb * dca - dab * dcb) / denom;
     float z = (daa * dcb - dab * dca) / denom;
-    return vec3( 1.0f - y - z, y, z);
+    return vec3( 1.0 - y - z, y, z);
 }
 
 vec3 barycentric(Triangle _tri) { return barycentric(_tri.a, _tri.b, _tri.c); }

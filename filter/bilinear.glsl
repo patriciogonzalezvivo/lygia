@@ -21,6 +21,10 @@ license:
 #define BILINEAR_TYPE vec4
 #endif
 
+#ifndef BILINEAR_MAX_RADIUS
+#define BILINEAR_MAX_RADIUS 16
+#endif
+
 #ifndef BILINEAR_SAMPLER_FNC
 #define BILINEAR_SAMPLER_FNC(TEX, UV) sampleClamp2edge(TEX, UV)
 #endif
@@ -33,9 +37,17 @@ BILINEAR_TYPE bilinear(in sampler2D tex, vec2 st, vec2 pixel, int radius) {
     float R = float(radius);
     BILINEAR_TYPE acc = BILINEAR_TYPE(0.0);
     float normalizationConstant = 3.0 / (PI * R*R);
+    #if defined(PLATFORM_WEBGL) || (defined(GL_ES) && __VERSION__ < 300)
+    // GLSL ES 1.00 only allows constant loop bounds
+    for(int j = -BILINEAR_MAX_RADIUS; j <= BILINEAR_MAX_RADIUS; ++j)
+        for(int i = -BILINEAR_MAX_RADIUS; i <= BILINEAR_MAX_RADIUS; ++i) {
+            if (i < -radius || i > radius || j < -radius || j > radius) continue;
+            vec2 xy = vec2(pos + ivec2(i, j));
+    #else
     for(int y = pos.y - radius; y <= pos.y + radius;++y)
         for(int x = pos.x - radius; x <= pos.x + radius;++x) {
             vec2 xy = vec2(x,y);
+    #endif
             float mag = length(xy-coord);
             float weight = 1.0 - saturate(mag/R);
             acc += weight * BILINEAR_SAMPLER_FNC(tex, xy * pixel);

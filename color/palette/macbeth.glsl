@@ -8,7 +8,7 @@ description: |
         - https://babelcolor.com/index_htm_files/RGB%20Coordinates%20of%20the%20Macbeth%20ColorChecker.pdf
 use:
     - <vec3> macbeth (<int> index)
-    - <vec3> macbethXYZ (<int> index)
+    - <vec3> macbethXYZ (<int> index) // XYZ in the 0-1 range, as used by xyz2rgb/rgb2xyz
     - <vec3> macbethLAB (<int> index)
     - <vec3> macbethLCH (<int> index)
 examples:
@@ -902,9 +902,9 @@ vec3 macbethXYZ (const int index) {
     
     #if defined(PLATFORM_WEBGL)
     for (int i = 0; i < 24; i++)
-        if (i == index) return xyz[i];
+        if (i == index) return xyz[i] * 0.01;
     #else
-    return xyz[index];
+    return xyz[index] * 0.01;
     #endif
 }
 
@@ -1007,9 +1007,9 @@ vec3 macbethXYY (const int index) {
 
     #if defined(PLATFORM_WEBGL)
     for (int i = 0; i < 24; i++)
-        if (i == index) return xyy[i];
+        if (i == index) return vec3(xyy[i].xy, xyy[i].z * 0.01);
     #else
-    return xyy[index];
+    return vec3(xyy[index].xy, xyy[index].z * 0.01);
     #endif
 }
 

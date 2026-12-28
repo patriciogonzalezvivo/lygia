@@ -7,8 +7,8 @@ license:
     - Copyright (c) 2021 Patricio Gonzalez Vivo under Patron License - https://lygia.xyz/license
 */
 
-#ifndef FNC_POW2
-#define FNC_POW2
+#ifndef FNC_POW7
+#define FNC_POW7
 
 float pow7(const in float v) { return v * v * v * v * v * v * v; }
 vec2 pow7(const in vec2 v) { return v * v * v * v * v * v * v; }
