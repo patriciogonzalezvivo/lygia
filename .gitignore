@@ -14,10 +14,11 @@ __image_snapshots__
 
 .gemini
 GEMINI.md
-.geminiignor 
+.geminiignor
 .aiexclude
 
 .cursor
+.zed
 .aider
 .aider.conf.yml
 
