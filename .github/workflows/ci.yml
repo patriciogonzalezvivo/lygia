@@ -36,3 +36,20 @@ jobs:
       - name: Run CI checks (macOS)
         if: matrix.os == 'macos-latest'
         run: pnpm ci:check
+
+      - name: Compile and test Metal shaders (macOS)
+        if: matrix.os == 'macos-latest'
+        run: |
+          xcodebuild -version
+          # Xcode 26+ ships the Metal toolchain as a separate component
+          if ! metal_err="$(xcrun -sdk macosx metal --version 2>&1)"; then
+            if printf '%s\n' "$metal_err" | grep -qi "Metal Toolchain"; then
+              xcodebuild -downloadComponent MetalToolchain
+              xcrun -k
+            else
+              printf '%s\n' "$metal_err" >&2
+              exit 1
+            fi
+          fi
+          xcrun -sdk macosx metal --version
+          pnpm test:msl
