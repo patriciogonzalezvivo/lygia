@@ -4,13 +4,16 @@
 /*
 contributors: Alexander Griffis
 description: |
-    The range here degrees is 0 to pi (0-180 degrees) and -pi to 0 (181 to 359 degrees
+    Returns the angle in [0, TAU), matching GLSL's lygia atan2(y, x).
+    Metal already provides a native atan2(y, x) in [-PI, PI] (equivalent to GLSL's
+    two-argument atan(y, x)), so redefining atan2 would make every call ambiguous.
+    Named atan2Custom to match math/atan2.wesl.
     More about it at https://github.com/Yaazarai/GLSL-ATAN2-DOC
 
-use: <float> atan2(<float>y, <float> x)
+use: <float> atan2Custom(<float> y, <float> x)
 */
 
 #ifndef FNC_ATAN2
 #define FNC_ATAN2
-float atan2(float y, float x) { return mod(atan(y,x) + PI, TAU); }
+float atan2Custom(float y, float x) { return mod(atan2(y, x) + PI, TAU); }
 #endif
